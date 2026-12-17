@@ -1,1 +1,90 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Trading Dashboard</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;padding:18px;margin:0}
+h1{color:#55d6a0}
+.card{background:#1e293b;padding:18px;border-radius:14px;margin:14px 0}
+.big{font-size:30px;font-weight:bold}
+button{padding:14px;border:0;border-radius:9px;margin:5px;font-weight:bold}
+.buy{background:#20c997}
+.sell{background:#ff7373}
+.reset{background:#64748b;color:white}
+input{padding:12px;width:85px;border-radius:8px}
+small{color:#b8c4d6}
+</style>
+</head>
+<body>
+<h1>My Trading Dashboard</h1>
+<p>DEMO MODE — Practice only. No real money.</p>
 
+<div class="card">
+<small>Starting balance</small>
+<div class="big">£500.00</div>
+</div>
+
+<div class="card">
+<small>Available demo cash</small>
+<div class="big" id="cash">£500.00</div>
+<p>Demo shares held: <span id="shares">0</span></p>
+<p>Demo profit/loss: <span id="profit">£0.00</span></p>
+</div>
+
+<div class="card">
+<h3>Practice trading</h3>
+<p>Example share price: £100</p>
+<label>Amount (£): </label>
+<input id="amount" type="number" value="100" min="1">
+<br><br>
+<button class="buy" onclick="buy()">DEMO BUY</button>
+<button class="sell" onclick="sell()">DEMO SELL</button>
+<button class="reset" onclick="reset()">RESET</button>
+<p id="status">Ready to practise.</p>
+</div>
+
+<div class="card">
+<h3>Risk reminders</h3>
+<p>Maximum demo trade: £125</p>
+<p>No leverage. No guaranteed returns.</p>
+<p>This dashboard does not use live prices or place real trades.</p>
+</div>
+
+<script>
+let cash=500,shares=0,cost=0;
+const price=100;
+function update(){
+document.getElementById('cash').textContent='£'+cash.toFixed(2);
+document.getElementById('shares').textContent=shares;
+document.getElementById('profit').textContent='£'+(shares*price-cost).toFixed(2);
+}
+function buy(){
+let a=Number(document.getElementById('amount').value);
+if(!Number.isFinite(a)||a<=0||a>125||a>cash){
+document.getElementById('status').textContent='Enter a valid amount up to £125 and within your cash balance.';
+return;
+}
+let units=Math.floor(a/price);
+if(units<1){document.getElementById('status').textContent='At £100 per share, enter at least £100.';return;}
+let spend=units*price;
+cash-=spend;shares+=units;cost+=spend;
+document.getElementById('status').textContent='Bought '+units+' demo share(s).';
+update();
+}
+function sell(){
+if(shares<1){document.getElementById('status').textContent='No demo shares to sell.';return;}
+cash+=shares*price;
+shares=0;cost=0;
+document.getElementById('status').textContent='Sold all demo shares at £100 each.';
+update();
+}
+function reset(){
+cash=500;shares=0;cost=0;
+document.getElementById('status').textContent='Demo account reset.';
+update();
+}
+update();
+</script>
+</body>
+</html>
